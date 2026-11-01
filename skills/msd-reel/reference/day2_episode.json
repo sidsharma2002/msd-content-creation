@@ -1,0 +1,36 @@
+{
+  "day": 2,
+  "topic": "Sync engine for the offline pending queue",
+  "tag": "OFFLINE-FIRST",
+  "hook": "Ten offline taps. Ten duplicates on the server. Interviewers love this bug.",
+  "question": "Design the sync for an offline queue.",
+  "trap": {
+    "answer": "Replay everything and retry blindly.",
+    "why": "Duplicates actions, hammers the server, breaks the order."
+  },
+  "steps": [
+    {"title": "Drain in order", "spoken": "Drain in order, per entity. User actions jump ahead of background sync, and the OS scheduler batches the work to save battery. Items created offline have temporary IDs. Remap them in every queued action once the server answers.", "visual": "Queue FIFO per entity, user-action lane ahead of background lane, scheduler badge (WorkManager / BGTaskScheduler); temp ID swapped for server ID in queued edit and like", "arrow": "queue -> worker"},
+    {"title": "Idempotency key", "spoken": "Idempotency key. Create it when you enqueue, not when you send, so a crash cannot mint a second key. Send it as the Idempotency-Key header. The server remembers it for a day and replays the stored response.", "visual": "Action card stamped with UUID at enqueue (stored on disk), Idempotency-Key header, server key store 24h replays stored response", "arrow": "worker -> server"},
+    {"title": "Smart retry", "spoken": "Retry with exponential backoff and full jitter, so a million phones do not stampede the server. Honor Retry-After. Retry only timeouts, rate limits and server errors. Any other rejection rolls back.", "visual": "Backoff ladder with random jitter band, Retry-After honored, transient (timeout, 429, 5xx) vs permanent 4xx rollback", "arrow": "server -> worker"},
+    {"title": "Server resolves", "spoken": "The server resolves conflicts, not the phone. Clocks lie, and client authority is insecure. Send the record version, and on conflict merge or ask. Show a pending badge, so users see what is unsynced.", "visual": "Phone clock vs server, version/ETag with 409, merge or ask, pending badge on unsynced item", "arrow": "409 -> local DB (red)"}
+  ],
+  "takeaway": "Retry is easy. Safe retry is the design.",
+  "next": {"title": "Pagination with a local DB", "chips": ["Cursor vs offset", "Remote mediator", "Gaps"]},
+  "flow": {
+    "boxes": ["Local DB", "Pending queue", "Sync worker", "Server"],
+    "arrows": [
+      "a1: Pending queue -> Sync worker (step 1), callout: temp ID -> server ID",
+      "a2: Sync worker -> Server, carries Idempotency-Key set at enqueue (step 2)",
+      "a3: Server -> Sync worker, error then backoff retry, callout: full jitter (step 3)",
+      "a4: Server -> Local DB, 409 conflict rollback, red, callout: server version not clock, pending badge (step 4)"
+    ],
+    "edge_case": "409 conflict: server rejects, local state rolls back (ties to Day 1 rollback)"
+  },
+  "cta": {
+    "reel_spoken": "Save this reel for your next interview.",
+    "reel_onscreen": "Save chip at the final node, no Follow button",
+    "linkedin_video": "none",
+    "linkedin_text": "Save this post for your next interview.",
+    "insta_caption": "Save this reel for your next interview."
+  }
+}

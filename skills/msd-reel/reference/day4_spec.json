@@ -1,0 +1,137 @@
+{
+  "day": 4,
+  "topic": "Image loading library",
+  "tag": "MOBILE-PERF",
+  "script": {
+    "hook": "Scroll a photo feed, and the app dies. Interviewers love this bug.",
+    "question": "Design an image loading library.",
+    "trap": "The trap: download the bitmap and set it on the view. That runs out of memory, re-downloads on every scroll, and shows the wrong image in recycled cells.",
+    "steps": [
+      "Request pipeline. Key every request by URL, size and transforms, so the same key shares one download. Cancel on recycle, and load visible rows first.",
+      "Cache layers. Decoded pixels in a memory cache, encoded bytes in a disk cache with a size cap. Network is the last resort.",
+      "Decode small. Decode to the size of the view, not the file, on a background thread. A twelve megapixel photo costs about forty eight megabytes decoded.",
+      "Lifecycle. Cancel off-screen work, prefetch the next rows, and trim memory on warnings. Ask the CDN for resized WebP. And tag each request, so a recycled cell drops stale results."
+    ],
+    "takeaway": "Cache bytes on disk, pixels in memory, never decode more than you show.",
+    "teaser": "Tomorrow: GraphQL versus REST versus gRPC.",
+    "cta": "Comment M S D for the free cheatsheet."
+  },
+  "nodes": [
+    {
+      "title": ["Scroll the feed.", "App dies."], "titleSize": 104,
+      "blocks": [
+        {"type": "panel", "label": "PHOTO FEED", "tag": {"text": "OUT OF MEMORY", "tone": "red", "cue": "dies", "sfx": "bell"},
+         "items": [{"type": "grid", "cols": 3, "rows": 2, "at0": 0.1, "step": 0.2}, {"type": "meter", "from": 0.3, "to": 1.8}]},
+        {"type": "pills", "items": [{"text": "Design an image loading library", "tone": "blue", "size": 38, "cue": "design an image loading library"}]}
+      ]
+    },
+    {
+      "title": ["The trap:", "just download"],
+      "blocks": [
+        {"type": "panel", "label": "NAIVE LOADER", "items": [
+          {"type": "code", "parts": [["view.set(", ""], ["download", "hl"], ["(url)", ""]], "cue": "download the bitmap"},
+          {"type": "rows", "items": [
+            {"icon": "x", "text": "runs out of memory", "tone": "red", "cue": "out of memory"},
+            {"icon": "x", "text": "re-downloads on scroll", "tone": "red", "cue": "re downloads"},
+            {"icon": "x", "text": "wrong image in cell", "tone": "red", "cue": "wrong image"}]}]},
+        {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+      ]
+    },
+    {
+      "title": ["Request", "pipeline"],
+      "blocks": [
+        {"type": "panel", "label": "CACHE KEY", "items": [{"type": "tokens", "lead": "key =", "items": [{"text": "url", "cue": "url"}, {"text": "size", "cue": "size"}, {"text": "transforms", "cue": "transforms"}]}]},
+        {"type": "cells", "items": [{"text": "cell A", "cue": "so the same key"}, {"text": "cell B", "cue": "so the same key", "dt": 0.2}, {"text": "cell C", "cue": "so the same key", "dt": 0.4}]},
+        {"type": "pills", "width": 0.78, "items": [{"text": "same key = 1 download", "tone": "green", "size": 40, "cue": "shares one download", "sfx": "ding"}]},
+        {"type": "pills", "items": [{"text": "recycled: cancel", "tone": "red", "cue": "cancel on recycle"}, {"text": "visible first", "tone": "amber", "cue": "load visible rows"}]}
+      ]
+    },
+    {
+      "title": ["Cache", "layers"], "titleSize": 120,
+      "blocks": [
+        {"type": "tiers", "items": [
+          {"name": "MEMORY", "main": "decoded pixels", "cue": "decoded pixels", "tag": {"text": "LRU", "tone": "blue", "cue": "memory cache"}},
+          {"name": "DISK", "main": "encoded bytes", "cue": "encoded bytes", "tag": {"text": "size cap", "tone": "amber", "cue": "size cap"}},
+          {"name": "NETWORK", "main": "last resort", "dashed": true, "cue": "network is the last resort", "tag": {"text": "slow", "tone": "red", "cue": "last resort"}}]}
+      ]
+    },
+    {
+      "title": ["Decode", "small"], "titleSize": 120,
+      "blocks": [
+        {"type": "panel", "label": "DECODED BITMAP", "items": [{"type": "bars", "items": [
+          {"label": "whole file", "v": 0.95, "tone": "red", "cue": "not the file", "badge": {"text": "48 MB", "tone": "red", "cue": "forty eight", "sfx": "bell"}},
+          {"label": "view size", "v": 0.28, "tone": "blue", "cue": "size of the view"}]}]},
+        {"type": "pills", "items": [{"text": "background thread", "tone": "amber", "w": 1.5, "cue": "background thread"}, {"text": "12 MP photo", "tone": "ink", "mono": true, "cue": "twelve megapixel"}]}
+      ]
+    },
+    {
+      "title": ["Lifecycle"], "titleSize": 130,
+      "blocks": [
+        {"type": "rows", "items": [
+          {"icon": "x", "text": "cancel off-screen", "cue": "cancel off screen"},
+          {"icon": "ok", "text": "prefetch next rows", "cue": "prefetch"},
+          {"icon": "clock", "text": "trim on memory warning", "cue": "trim memory"}]},
+        {"type": "pills", "h": 80, "items": [{"text": "CDN: resized WebP", "tone": "blue", "size": 42, "cue": "resized webp"}]},
+        {"type": "rows", "h": 110, "items": [{"icon": "x", "text": "tag mismatch", "tone": "red", "size": 38, "cue": "tag each request", "tag": {"text": "drop", "tone": "red", "cue": "drops stale", "sfx": "bell"}}]}
+      ]
+    },
+    {
+      "title": ["Bytes on disk.", "Pixels in memory.", "Decode less."], "titleSize": 96,
+      "blocks": [
+        {"type": "rows", "h": 112, "items": [
+          {"icon": "ok", "text": "Disk", "sub": "encoded bytes", "cue": "bytes on disk"},
+          {"icon": "ok", "text": "Memory", "sub": "decoded pixels", "cue": "pixels in memory"},
+          {"icon": "ok", "text": "Decode", "sub": "view size only", "cue": "never decode"}]}
+      ]
+    },
+    {
+      "title": ["Next: GraphQL", "vs REST vs gRPC"],
+      "blocks": [
+        {"type": "rows", "items": [
+          {"text": "Over-fetching", "cue": "graphql", "dt": 0.3},
+          {"text": "Caching", "cue": "rest", "dt": 0.3},
+          {"text": "Binary payloads", "cue": "grpc", "dt": 0.3}]},
+        {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "comment", "sfx": "sparkle"},
+        {"type": "pills", "h": 56, "items": [{"text": "free cheatsheet", "tone": "outline", "size": 30, "cue": "free cheatsheet"}, {"text": "Day 5: tomorrow", "tone": "white", "size": 30, "cue": "free cheatsheet", "dt": 0.4}]}
+      ]
+    }
+  ],
+  "flow": {
+    "title": "Image loader, end to end", "tag": "#04 IMAGES",
+    "boxes": [
+      {"id": "view", "x": 80, "y": 300, "w": 300, "h": 260, "title": "FEED", "rows": [{"text": "cell A", "at": 0.4, "grad": 0, "loaded": 8.6}, {"text": "cell B", "at": 0.6, "grad": 3, "stale": 10.0}]},
+      {"id": "mgr", "x": 510, "y": 320, "w": 340, "h": 160, "title": "Request manager", "titleSize": 33, "sub": "dedupe + cancel", "chip": {"text": "url+size+transforms", "at": 1.6}},
+      {"id": "mem", "x": 1000, "y": 240, "w": 340, "h": 130, "title": "Memory cache", "sub": "decoded pixels, LRU"},
+      {"id": "disk", "x": 1000, "y": 430, "w": 340, "h": 130, "title": "Disk cache", "sub": "encoded bytes, size cap"},
+      {"id": "net", "x": 1000, "y": 620, "w": 340, "h": 130, "title": "Network / CDN", "titleSize": 40, "sub": "resized WebP", "dashed": true},
+      {"id": "dec", "x": 560, "y": 610, "w": 300, "h": 150, "title": "Decoder", "titleSize": 46, "sub": "background thread", "tone": "blue"}
+    ],
+    "arrows": [
+      {"from": "view", "fromSide": "r", "to": "mgr", "toSide": "l", "at": 0.9, "label": {"text": "request", "x": 388, "y": 364, "w": 100}},
+      {"from": "mgr", "fromSide": "r", "to": "mem", "toSide": "l", "at": 3.4, "mid": 905, "label": {"text": "miss", "x": 915, "y": 330, "w": 80}},
+      {"from": "mem", "fromSide": "b", "to": "disk", "toSide": "t", "at": 4.2, "dur": 0.4, "label": {"text": "miss", "x": 1182, "y": 384, "w": 80}},
+      {"from": "disk", "fromSide": "b", "to": "net", "toSide": "t", "at": 5.0, "dur": 0.4, "label": {"text": "miss", "x": 1182, "y": 574, "w": 80}},
+      {"from": "net", "fromSide": "l", "to": "dec", "toSide": "r", "at": 6.1, "tone": "green", "label": {"text": "bytes", "x": 896, "y": 650, "w": 100}},
+      {"pts": [[620, 610], [620, 590], [230, 590], [230, 566]], "dir": "u", "at": 9.0, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "tag mismatch: drop", "x": 260, "y": 596, "w": 280}}
+    ],
+    "chips": [
+      {"text": "2 cells = 1 download", "x": 530, "y": 496, "w": 300, "tone": "green", "at": 2.3},
+      {"text": "12 MP = 48 MB", "x": 560, "y": 776, "w": 300, "tone": "redsoft", "at": 7.0},
+      {"text": "view size only", "x": 560, "y": 828, "w": 300, "tone": "green", "at": 7.6}
+    ],
+    "steps": [
+      {"text": "Request + dedupe", "at": 0.7}, {"text": "Memory, disk, network", "at": 3.2}, {"text": "Decode to view size", "at": 5.9}, {"text": "Tag it, drop stale", "at": 8.2}
+    ]
+  },
+  "cover": {
+    "lines": ["Design an", "image", "loader."],
+    "card": {"type": "panel", "label": "PHOTO FEED", "tag": {"text": "OUT OF MEMORY", "tone": "red"},
+             "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+  },
+  "social": {
+    "insta_cta": "Comment MSD for the free cheatsheet.",
+    "linkedin_cta": "Question for you: do you size the memory cache by item count or by bytes? Tell me which and why.",
+    "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #softwareengineer #imageloading #interviewprep #mobileperformance",
+    "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #MobilePerformance #SoftwareEngineering #TechInterviews"
+  }
+}

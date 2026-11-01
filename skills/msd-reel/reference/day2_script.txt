@@ -1,0 +1,23 @@
+Read as a confident senior mobile engineer teaching an interview answer: clear, energetic, brisk pace.
+
+<excited> Ten offline taps. Ten duplicates on the server. Interviewers love this bug.
+
+<upbeat> Design the sync for an offline queue.
+
+<confident> The trap: replay everything and retry blindly. That duplicates actions, hammers the server, and breaks the order.
+
+<confident> Four steps.
+
+<confident> Step one. Drain in order, per entity. User actions jump ahead of background sync, and the OS scheduler batches the work to save battery. Items created offline have temporary IDs. Remap them in every queued action once the server answers.
+
+<confident> Step two. Idempotency key. Create it when you enqueue, not when you send, so a crash cannot mint a second key. Send it as the Idempotency-Key header. The server remembers it for a day and replays the stored response.
+
+<confident> Step three. Retry with exponential backoff and full jitter, so a million phones do not stampede the server. Honor Retry-After. Retry only timeouts, rate limits and server errors. Any other rejection rolls back.
+
+<confident> Step four. The server resolves conflicts, not the phone. Clocks lie, and client authority is insecure. Send the record version, and on conflict merge or ask. Show a pending badge, so users see what is unsynced.
+
+<excited> Retry is easy. Safe retry is the design.
+
+<upbeat> Tomorrow: pagination with a local database.
+
+<upbeat> Save this reel for your next interview.
