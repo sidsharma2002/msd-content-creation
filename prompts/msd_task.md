@@ -10,8 +10,13 @@ STEP 1 - GET THE REPOS
 - Instructions repo (this file, topics, format, helper): sidsharma2002/msd-content-creation (public, branch master) at /home/claude/msd-content-creation. If it is not there: ONE shallow clone (timeout 10 min). If it exists: git -C /home/claude/msd-content-creation pull --rebase origin master. Do ONE git operation at a time, never in parallel.
 
 STEP 1b - DECIDE THE EPISODE (code decides, you do not choose)
-- Run: python3 -I /home/claude/msd-content-creation/tools/used_topics.py --state /home/claude/msd-content --topics /home/claude/msd-content-creation/prompts/msd_topics.md
-- Read the JSON. If prompts/msd_format.md sets force_topic, add --force "<that title>" and rerun.
+- Do NOT run any script. Decide it yourself with Glob/Read/Grep:
+  1. Glob /home/claude/msd-content/day*/ ; day N = highest dayN number + 1.
+  2. Grep '"topic"' and '"tag"' in /home/claude/msd-content/day*/spec.json = used topics and tag counts.
+  3. Read prompts/msd_topics.md. "Used" = spec.json topics plus the "## Already done" lines (compare ignoring case and punctuation).
+  4. Topic = the first unused item of the first "## Series: <name> | <TAG>" block that has one (top to bottom). part = its position in the block, total = block size, teaser = next unused item (same series first).
+  5. If prompts/msd_format.md sets force_topic, use that title instead (series/part from the queue if found).
+  6. A queue title that is only similar to a used one (substring match): take the next unused topic and mention it in the report.
 - Obey it: `day` is the day number N, `topic` is the topic (exact title, word for word), `series`/`tag`/`part`/`total` come from the queue, `teaser` is the next-day teaser topic. If source is "auto" (queue exhausted): pick a topic yourself from the mobile system design topic map in your own words, not in `used`, preferring the tag with the fewest entries in `used_tags`; tag it yourself; no series line. If `possible_duplicates` lists the chosen topic, take the next unused queue topic instead and mention it in the report.
 - Read /home/claude/msd-content-creation/prompts/msd_format.md in full: hook, script, CTA rules, caption layout, hashtags, overrides. It wins over the skill defaults. If it cannot be read, use the skill defaults and say so in the final report.
 
