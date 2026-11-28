@@ -33,6 +33,18 @@ How it works (details in README.md):
 9. Experiment exposure logging
 10. Analytics SDK performance cost
 
+## Series: Downloader and uploader | FILES
+1. Resumable downloads
+2. Download queue and priorities
+3. Background transfers on mobile
+4. Chunked uploads
+5. Resumable uploads
+6. Progress, pause and cancel
+7. Retries and backoff for transfers
+8. Network and battery constraints
+9. Integrity and security of transfers
+10. Storage and cleanup of partial files
+
 ## Already done
 <!-- Days without a spec.json in msd-content. Days with a spec.json are detected automatically. -->
 Why does Like work offline
