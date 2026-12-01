@@ -28,6 +28,7 @@ STEP 2 - PLAN + RENDER
 - Self-check the render (durations, audio present, video plays, files non-empty). Treat this as the approval step; the user does not need to approve. If the voice step or the build fails after its retries, fix the spec or stop: do NOT publish a broken or silent episode; report the exact error instead.
 - NEVER add the words "AI generated" or "AI voice" (or similar) in captions or labels. Never state a price.
 - Keep the Instagram reel under 1 minute.
+- Render every video (reel and LinkedIn) with remotion --concurrency=1 (add the flag to the render commands, e.g. in build_offline.sh). Parallel frame capture drops frames and makes the animation flicker.
 
 STEP 3 - HOST ON GITHUB
 - Copy from $MSD_WORK/episodes/dayN/ into /home/claude/msd-content/dayN/: reel_9x16.mp4 as reel.mp4, linkedin_4x3.mp4 as linkedin.mp4, cover.png, linkedin_thumb.png, captions.md, and spec.json (spec.json is REQUIRED: it is how the next run knows this topic is used).
