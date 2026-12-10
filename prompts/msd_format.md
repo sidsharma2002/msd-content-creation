@@ -19,6 +19,7 @@ Change hooks, script tone, steps, CTA rules, caption layout and hashtags HERE. N
 
 ## Script
 - Structure: hook, the trap (the common shallow answer and why it fails), 3-5 steps (default 4), one quotable takeaway, next-day teaser, CTA.
+- Tradeoff (every episode): the takeaway IS the tradeoff, one spoken line: "<choice> buys you <benefit>, and costs you <cost>." Replace the generic takeaway, do not add words. Takeaway node shows two chips: "Buys" (green) and "Costs" (red). Topics titled "X vs Y" are built around that decision: the trap is picking one side blindly, the steps say when to pick each.
 - Steps: each has one visual and one flow arrow. Short sentences.
 - Length: whatever the skill's `blocks.md` says (150-190 words); the Instagram reel must stay under 60 s. Cut words, not steps, if over.
 - Tone: calm, direct senior-engineer voice. No sycophancy, no hype.
@@ -34,9 +35,9 @@ Change hooks, script tone, steps, CTA rules, caption layout and hashtags HERE. N
 - `spec.json` `social.insta_cta` and `social.linkedin_cta` carry these.
 
 ## Captions
-- Instagram: line 1 restates the hook. Then the key content compactly (the steps). Then the single CTA. Then hashtags. Under 2200 characters.
+- Instagram: line 1 restates the hook. Then the key content compactly (the steps). Then a "Tradeoff: ..." line. Then the single CTA. Then hashtags. Under 2200 characters.
 - If the plan has a series: the LAST line before hashtags is "Part <part> of <total>: <series>".
-- LinkedIn: hook line, 4-step summary, the CTA question, hashtags. Same series line.
+- LinkedIn: hook line, 4-step summary, a "Tradeoff: ..." line, the CTA question (prefer asking which side the reader would pick), hashtags. Same series line.
 - Hashtags (spec `social.hashtags_insta` / `hashtags_linkedin`): the fixed set below plus 3-5 topic tags.
   - Insta fixed: #mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview
   - LinkedIn fixed: #MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews

@@ -8,48 +8,34 @@ How it works (details in README.md):
 - Topic lines: "1. Title". Anything after " | " on a line is a note and is ignored.
 - To add a series: paste a new block at the bottom. To run it first: move it to the top.
 - Want a used topic again? Give it a new title (add the new angle), do not reuse the same title.
+- Series of 2026-12: every episode carries a tradeoff beat (see msd_format.md). Titles with "vs" are built around the decision itself.
 
-## Series: Chat system design | CHAT
-1. Message delivery and ordering
-2. Typing indicators and presence
-3. Read receipts and delivery status
-4. Local message storage and search
-5. Media upload in chat
-6. Group chat fan-out
-7. End-to-end encryption on mobile
-8. Reconnect and catch-up sync after offline
-9. Chat list pagination and unread counts
-10. Notification dedupe and badge counts
-
-## Series: Analytics | ANALYTICS
-1. Event schema and naming
-2. Batching and flushing events
-3. Offline event queue
-4. Session and identity stitching
-5. Sampling and rate limits
-6. Consent and PII handling
-7. Crash reporting pipeline
-8. Funnels and attribution events
-9. Experiment exposure logging
-10. Analytics SDK performance cost
-
-## Series: Downloader and uploader | FILES
-1. Resumable downloads
-2. Download queue and priorities
-3. Background transfers on mobile
-4. Chunked uploads
-5. Resumable uploads
-6. Progress, pause and cancel
-7. Retries and backoff for transfers
-8. Network and battery constraints
-9. Integrity and security of transfers
-10. Storage and cleanup of partial files
+## Series: Design Twitter, offline-first | TWITTER
+1. Twitter app architecture: local DB as the source of truth
+2. Local data model for tweets, users and relations
+3. Normalized cache vs denormalized timeline rows
+4. Pull-based sync vs push-based sync
+5. Network state and connectivity as app state
+6. Home timeline: cursor pagination backed by the local DB
+7. Timeline gaps: detecting and filling holes after a long absence
+8. Pull to refresh and the new tweets pill without scroll jumps
+9. Scroll position restore across restarts and process death
+10. Ranked feed vs chronological feed offline
+11. Stale data and TTL: when cached tweets expire
+12. Eager prefetch vs battery and data cost
+13. Compose tweet offline: drafts and the outbox queue
+14. Optimistic like and retweet with rollback
+15. Client-generated ids vs server ids for idempotent writes
+16. Reply threads and conversation view offline
+17. Delete and edit tweets: tombstones and conflicts
+18. Follow and unfollow: eventual consistency of the graph
+19. Image and video in tweets: upload queue and resumable media
+20. Large media cache vs disk budget
+21. Push vs polling vs websocket for live updates
+22. Local search and recent searches offline
+23. Notifications: push, in-app inbox and badge sync
+24. Last-write-wins vs merge for multi-device conflicts
+25. Offline-first Twitter end to end: the whole picture and its tradeoffs
 
 ## Already done
 <!-- Days without a spec.json in msd-content. Days with a spec.json are detected automatically. -->
-Why does Like work offline
-Sync engine for the offline pending queue
-Pagination with a local DB
-Image loading library
-GraphQL vs REST vs gRPC
-Realtime updates for a mobile app
