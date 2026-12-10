@@ -43,6 +43,7 @@ Change hooks, script tone, steps, CTA rules, caption layout and hashtags HERE. N
   - LinkedIn fixed: #MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews
 
 ## Locked (do not edit)
+- Render every video (reel and LinkedIn) with remotion --concurrency=1, mandatory, never higher (parallel frame capture drops frames and flickers). build.sh sets it; keep it.
 - Plain hyphens, straight quotes, no em dashes, no emojis, no sycophancy. Numbers as words in anything spoken.
 - Never state a price. Never write "AI generated", "AI voice" or similar in captions, labels or script.
 - Own words only. github.com/weeeBox/mobile-system-design is All Rights Reserved: topic map only, never copy its text, diagrams or structure.

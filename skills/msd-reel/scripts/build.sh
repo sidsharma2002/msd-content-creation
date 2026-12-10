@@ -15,7 +15,7 @@ say() { echo "[$(( $(date +%s) - T0 ))s] $*"; }
 render() { # id out [extra flags]
   local id=$1 out=$2; shift 2
   say "rendering $id"
-  $R render "$E" "$id" "$out" --log=error "$@" > "$D/check/$id.log" 2>&1 || { grep -v "^    at " "$D/check/$id.log" | head; exit 1; }
+  $R render "$E" "$id" "$out" --log=error --concurrency=1 "$@" > "$D/check/$id.log" 2>&1 || { grep -v "^    at " "$D/check/$id.log" | head; exit 1; }
 }
 if [ "${MSD_PAR:-0}" = 1 ]; then
   render Msd-D$N-Tall "$D/reel_9x16.mp4" & p1=$!
